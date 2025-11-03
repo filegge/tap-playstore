@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Iterable
 from zipfile import ZipFile
 
+from google.api_core.exceptions import NotFound
 from google.cloud.storage import Blob, Bucket, Client
 from singer_sdk.streams.core import REPLICATION_INCREMENTAL, Stream
 
@@ -129,7 +130,11 @@ class PlayStoreStream(Stream):
                 try:
                     fname = Path(obj.name.split("/")[-1])
                     tstamp = obj.updated.isoformat(timespec="milliseconds")
-                    obj.download_to_filename(fname)
+                    try:
+                        obj.download_to_filename(fname)
+                    except NotFound:
+                        refreshed_blob = obj.bucket.blob(obj.name)
+                        refreshed_blob.download_to_filename(fname)
                     static_fields = {
                         "_file_updated_at": tstamp,
                         "_file_path": obj.name,
