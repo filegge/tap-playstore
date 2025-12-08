@@ -45,6 +45,10 @@ class PlayStoreStream(Stream):
     ) -> Iterable[dict]:
         """Yield processed rows from csv file as dict."""
         fields = [re.sub(r"(\W|\s)+", "_", fn.lower()).rstrip("_") for fn in header]
+        # Google Play earnings export renamed "Base Plan ID" to "Base Plan or Purchase Option ID"
+        # starting with Nov 2025 data. Map the new column back to the canonical name to avoid
+        # schema churn and downstream column changes.
+        fields = ["base_plan_id" if f == "base_plan_or_purchase_option_id" else f for f in fields]
         static_ = static_fields.copy()
         typemap = {
             f: t
