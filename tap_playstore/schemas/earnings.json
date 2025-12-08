@@ -25,7 +25,7 @@
             "type": ["null", "string"]
         },
         "product_type": {
-            "type": ["null", "integer"]
+            "type": ["null", "string"]
         },
         "sku_id": {
             "type": ["null", "string"]

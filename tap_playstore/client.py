@@ -61,9 +61,20 @@ class PlayStoreStream(Stream):
         """Convert string values read from the CSV files."""
         for field, type_ in typemap.items():
             if type_ == "integer":
-                row[field] = int(row[field])
+                try:
+                    row[field] = int(row[field])
+                except ValueError:
+                    # Keep original value if it is non-numeric (defensive for data glitches)
+                    pass
             elif type_ == "null-integer":
-                row[field] = None if row[field] == "" else int(row[field])
+                if row[field] == "":
+                    row[field] = None
+                else:
+                    try:
+                        row[field] = int(row[field])
+                    except ValueError:
+                        # Keep original value if it is non-numeric (e.g., "Subscription")
+                        pass
             elif type_ == "number":
                 row[field] = float(row["field"])
             elif type_ == "null-number":
