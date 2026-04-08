@@ -3280,4 +3280,4 @@ s3 = ["fs-s3fs"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.8,<3.13"
-content-hash = "92fb71b47924133605507cee77538eebe11f88bdb2a09e5bdc352001531db8b5"
+content-hash = "cf40cba50b83f7d7a8bdcc3c8329d4a22f6f6b196253108af6a6fbaf50bb165c"

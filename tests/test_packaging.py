@@ -4,12 +4,20 @@ from __future__ import annotations
 
 from importlib import metadata
 
+from packaging.requirements import Requirement
+from packaging.version import Version
+
 
 def test_distribution_declares_setuptools_runtime_dependency() -> None:
     """The published package should request setuptools for pkg_resources."""
     requirements = metadata.requires("tap-playstore") or []
+    setuptools_req = next(
+        Requirement(req)
+        for req in requirements
+        if Requirement(req).name == "setuptools"
+    )
 
-    assert any(req.lower().startswith("setuptools") for req in requirements)
+    assert Version("82.0.0") not in setuptools_req.specifier
 
 
 def test_tap_module_imports() -> None:
