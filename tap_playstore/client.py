@@ -5,18 +5,16 @@ from __future__ import annotations
 import csv
 import json
 import re
+from datetime import datetime, timedelta
 from functools import cached_property
 from io import TextIOWrapper
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Iterable
+from typing import Any, Iterable
 from zipfile import ZipFile
 
 from google.api_core.exceptions import NotFound
 from google.cloud.storage import Blob, Bucket, Client
 from singer_sdk.streams.core import REPLICATION_INCREMENTAL, Stream
-
-if TYPE_CHECKING:
-    from datetime import datetime
 
 
 class PlayStoreStream(Stream):
@@ -36,6 +34,20 @@ class PlayStoreStream(Stream):
 
     replication_key = "_file_updated_at"
     primary_keys = ("_bucket", "_file_path", "_file_lineno")
+
+    def get_starting_timestamp(self, context: dict | None) -> datetime:
+        """Return starting timestamp adjusted by optional lookback_days."""
+        start_at = super().get_starting_timestamp(context)
+        lookback_days = self.config.get("lookback_days")
+        if lookback_days is None:
+            return start_at
+        try:
+            lookback_days = int(lookback_days)
+        except (TypeError, ValueError):
+            return start_at
+        if lookback_days <= 0:
+            return start_at
+        return start_at - timedelta(days=lookback_days)
 
     def _yield_rows_from_file(
         self,

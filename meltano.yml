@@ -28,6 +28,8 @@ plugins:
       kind: string
     - name: start_date
       kind: string
+    - name: lookback_days
+      kind: integer
     select:
       # uncomment as necessary
       # - reviews.*

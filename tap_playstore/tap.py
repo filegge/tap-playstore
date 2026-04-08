@@ -57,6 +57,13 @@ class TapPlayStore(Tap):
             secret=False,
             description="The GCS Bucket where Play Console Reports are stored.",
         ),
+        th.Property(
+            "lookback_days",
+            th.IntegerType,
+            required=False,
+            secret=False,
+            description="Days to look back from the saved state for late-arriving files.",
+        ),
     ).to_dict()
 
     def discover_streams(self) -> list[PlayStoreStream]:

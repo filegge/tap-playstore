@@ -64,6 +64,7 @@ pipx install git+https://github.com/haleemur/tap-playstore.git@main
 | service_account_json_str | False    | None    | Google Cloud Service Account JSON string |
 | start_date               | True     | None    | The earliest record date to sync |
 | bucket_name              | True     | None    | The GCS Bucket where Play Console Reports are stored. |
+| lookback_days            | False    | None    | Days to look back from the saved state for late-arriving files. |
 | stream_maps              | False    | None    | Config object for stream maps capability. For more information check out [Stream Maps](https://sdk.meltano.com/en/latest/stream_maps.html). |
 | stream_map_config        | False    | None    | User-defined config values to be used within map expressions. |
 
